@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margarita Hoerndli — Portfolio</title>
+<meta name="claude:search" content="An editorial-style personal portfolio website in nude, mocha and dusty-blue tones, with a script signature over a large condensed PORTFOLIO headline, a short bio beside a boarding-pass style profile card, and a career route drawn as a line of stops from 2013 to 2026. Three large coloured tiles open career branches: Data and Payroll, Customer Service and Admin Support, Travel and Events, each with roles on a dated timeline, highlights, skills and a reference slot. Like an online CV or resume site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Mrs+Saint+Delafield&family=Caveat:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE confident and warm, a personal site to send to recruiters and clients
+   IDEA a career as a journey: a boarding pass for the person, a flight route of jobs, three "gates" for the branches
+   PICTURE the boarding-pass profile card in the beige hero, with the route of stops running beneath it
+   COLOUR editorial nude palette: blush #E7D8CF, taupe #C4B0A5, mocha #5D483E, caramel #99705C, dusty blue #677388, near-black #0F0B09
+   TYPE Oswald condensed caps for headlines, Mrs Saint Delafield script signature, Caveat handwritten notes, Inter text
+   LAYOUT hero: name and bio left, pass right, route full width below; then three colour tiles; then a dated timeline of roles; footer CTA */
+:root{color-scheme:light dark;
+--bg:light-dark(#efe4dc,#14100d);--ink:light-dark(#0f0b09,#f1e7e0);--mute:light-dark(#6b574c,#b8a597);--line:light-dark(#d8c6ba,#3a2e27);
+--card:light-dark(#f8f2ee,#1f1814);--soft:light-dark(#e7d8cf,#1b1512);
+--data:#5d483e;--service:#99705c;--travel:#677388;
+--dataT:light-dark(#5d483e,#d2b9a9);--serviceT:light-dark(#85604e,#ddb6a0);--travelT:light-dark(#566176,#aebad0);
+--hero:#e7d8cf;--heroDeep:#c4b0a5;--heroInk:#0f0b09;--accent:var(--data);--accentT:var(--dataT)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:0;line-height:1;margin:0}
+a{color:inherit}
+.band{padding-block:clamp(32px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav.top{position:sticky;top:0;z-index:5;background:#e7d8cf;color:var(--heroInk);border-bottom:1px solid #c4b0a5}
+nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px max(5vw,16px)}
+.mono{white-space:nowrap;display:flex;align-items:center;gap:10px;font:600 17px Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.04em;text-decoration:none}
+.mono span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--heroInk);color:var(--hero);font-size:14px}
+nav.top ul{display:flex;gap:6px 26px;list-style:none;margin:0;padding:0;flex-wrap:wrap;font:500 13px Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.12em}
+nav.top ul a{text-decoration:none;opacity:.8}nav.top ul a:hover{opacity:1}
+.hero{background:radial-gradient(110% 80% at 80% 0%,#f3ebe5 0,var(--hero) 55%,#d9c7bc 100%);color:var(--heroInk)}
+.heroGrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,72px);align-items:center}
+.hello{font-size:16px;opacity:.85;margin:0 0 10px}
+.hero h1{position:relative;margin:0 0 4px}
+.hero h1 .sig{display:block;font:400 clamp(44px,6.4vw,86px)/.9 "Mrs Saint Delafield",cursive;text-transform:none;margin:0 0 -.28em .05em;position:relative;z-index:1;color:#0f0b09}
+.hero h1 .big{display:block;font:700 clamp(64px,10vw,132px)/.88 Oswald,"Arial Narrow",sans-serif;letter-spacing:-.01em;color:#2a1f19}
+.hand{font:600 clamp(20px,2vw,24px)/1.2 Caveat,cursive;color:#5d483e;display:inline-block;margin:18px 0 0}
+.role{font-size:clamp(16px,1.7vw,19px);margin:16px 0 24px;opacity:.92;font-weight:500;font-style:italic;max-width:30ch}
+.bio p{margin:0 0 14px;max-width:60ch;opacity:.92}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;background:var(--heroInk);color:#fff;text-decoration:none;font-weight:600;border:2px solid var(--heroInk)}
+.btn.ghost{background:transparent;color:var(--heroInk);border-color:rgba(43,42,34,.4)}
+footer .btn{background:#e7d8cf;color:#0f0b09;border-color:#e7d8cf}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.pass{background:#fff;color:#14161c;border-radius:10px;display:grid;grid-template-columns:minmax(0,1fr) 92px;box-shadow:0 18px 0 -6px rgba(0,0,0,.18);overflow:hidden}
+.pmain{padding:22px 22px 20px}
+.phead{display:flex;align-items:center;gap:14px;padding-bottom:16px;border-bottom:2px dashed #dde1e8}
+.avatar{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font:800 24px Oswald,"Arial Narrow",sans-serif;color:#fff;background:conic-gradient(var(--data) 0 33%,var(--service) 0 66%,var(--travel) 0)}
+.avatar span{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#14161c}
+.plabel{font-size:13px;color:#6a7180;display:block}
+.pname{font:600 19px/1.15 Oswald,"Arial Narrow",sans-serif;text-transform:uppercase;letter-spacing:.02em;display:block;margin-top:2px}
+.legs{display:grid;grid-template-columns:auto minmax(18px,1fr) auto minmax(18px,1fr) auto;align-items:center;gap:8px;padding:18px 0}
+.legs .city{font-size:clamp(20px,2.1vw,25px)}
+.legs small{line-height:1.3}
+.city{font:800 30px/1 Oswald,"Arial Narrow",sans-serif}
+.legs small{display:block;font:400 13px Inter,sans-serif;color:#6a7180;margin-top:4px}
+.flight{height:2px;background:repeating-linear-gradient(90deg,#c8cdd8 0 6px,transparent 6px 11px);position:relative}
+.flight svg{position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%) rotate(90deg);color:var(--data)}
+.pinfo{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;font-size:14px}
+.pinfo b{display:block;font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.chips i{font-style:normal;font-size:13px;color:#fff;padding:2px 9px;border-radius:999px}
+.stub{background:repeating-linear-gradient(0deg,#14161c 0 3px,#fff 3px 5px,#14161c 5px 6px,#fff 6px 9px,#14161c 9px 13px,#fff 13px 15px);border-left:2px dashed #dde1e8;position:relative}
+.stub::before,.stub::after{content:"";position:absolute;left:-12px;width:22px;height:22px;border-radius:50%;background:var(--hero)}
+.stub::before{top:-11px}.stub::after{bottom:-11px}
+.route{margin-top:clamp(40px,6vw,72px);overflow-x:auto;scrollbar-width:thin;scrollbar-color:rgba(43,42,34,.3) transparent;scroll-snap-type:x mandatory;padding:6px 0 10px}
+.route ol{list-style:none;margin:0;padding:0;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(118px,1fr);position:relative;width:max-content;min-width:100%;padding-right:24px}
+.stop .org{overflow-wrap:anywhere}
+.route ol::before{content:"";position:absolute;left:0;right:0;top:16px;height:2px;background:repeating-linear-gradient(90deg,rgba(43,42,34,.35) 0 10px,transparent 10px 16px)}
+.stop{scroll-snap-align:start;position:relative;padding-right:12px}
+.stop button{all:unset;cursor:pointer;display:block;border-radius:10px;padding:0 6px 6px;margin-left:-6px}
+.stop button:focus-visible{outline:2px solid var(--heroInk);outline-offset:2px}
+.dot{display:block;width:34px;height:34px;border-radius:50%;background:#fff;position:relative;transition:transform .2s;box-shadow:0 0 0 2px rgba(43,42,34,.22),0 4px 10px rgba(43,42,34,.12)}
+.dot::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--c)}
+.stop button:hover .dot{transform:scale(1.15)}
+.yr{display:block;font:800 18px/1 Oswald,"Arial Narrow",sans-serif;margin:14px 0 4px}
+.org{display:block;font-size:14px;font-weight:600;line-height:1.3}
+.town{display:block;font-size:13px;opacity:.75}
+.legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 0;font-size:14px;opacity:.88}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:-1px;box-shadow:0 0 0 2px #fff}
+.secHead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px;margin-bottom:22px}
+.secHead h2{font-size:clamp(28px,3.4vw,40px)}
+.secHead p{margin:0;color:var(--mute);max-width:46ch}
+.tiles{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.tile{all:unset;cursor:pointer;background:var(--c);color:#fff;border-radius:8px;padding:22px;min-height:190px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;position:relative;overflow:hidden;transition:transform .2s,opacity .2s}
+.tile svg.ic{width:44px;height:44px}
+.tile svg.bg{position:absolute;right:-24px;bottom:-24px;width:150px;height:150px;opacity:.16}
+.tile b{display:block;font:800 clamp(19px,1.9vw,23px)/1.1 Oswald,"Arial Narrow",sans-serif}
+.tile small{display:block;font-size:14px;opacity:.9;margin-top:6px}
+.tile[aria-selected=false]{opacity:.8}
+.tile[aria-selected=false]:hover{opacity:1}
+.tile[aria-selected=true]{transform:translateY(-6px);box-shadow:0 14px 0 -4px color-mix(in srgb,var(--c) 35%,transparent)}
+.tile:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.panel{background:color-mix(in srgb,var(--accent) 8%,var(--bg));margin-top:-24px;padding-top:calc(clamp(32px,5vw,72px) + 24px)}
+.pTop{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:start;margin-bottom:clamp(28px,4vw,48px)}
+.pTop h2{font-size:clamp(26px,3vw,36px);color:var(--accentT)}
+.pTop p{margin:14px 0 0;max-width:60ch}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:12px}
+.stat{background:var(--card);border-radius:8px;padding:18px}
+.stat b{display:block;font:800 clamp(26px,3vw,34px)/1 Oswald,"Arial Narrow",sans-serif;color:var(--accentT);white-space:nowrap}
+.stat span{display:block;font-size:14px;color:var(--mute);margin-top:8px;line-height:1.35}
+.skills{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0;padding:0;list-style:none}
+.skills li{background:var(--card);border-radius:999px;padding:5px 13px;font-size:14px;font-weight:500}
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl::before{content:"";position:absolute;left:150px;top:8px;bottom:8px;width:2px;background:color-mix(in srgb,var(--accent) 35%,transparent)}
+.tl>li{display:grid;grid-template-columns:130px minmax(0,1fr);gap:40px;margin-bottom:18px;position:relative}
+.tl>li::before{content:"";position:absolute;left:143px;top:24px;width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid var(--accent)}
+.date{padding-top:18px;text-align:right}
+.date b{display:block;font:800 20px/1 Oswald,"Arial Narrow",sans-serif}
+.date span{display:block;font-size:13px;color:var(--mute);margin-top:6px}
+.job{background:var(--card);border-radius:8px;padding:22px 24px 18px;scroll-margin-top:90px;transition:outline-color .3s;outline:3px solid transparent;outline-offset:2px}
+.job.flash{outline-color:var(--accent)}
+.job h3{font-size:19px;font-weight:700}
+.meta{font-size:14px;color:var(--mute);margin:6px 0 12px}
+.meta b{color:var(--ink);font-weight:600}
+.job ul{margin:0 0 16px;padding-left:1.1em}
+.job li{margin-bottom:6px}
+.job li::marker{color:var(--accentT)}
+.ref{border-top:1px dashed var(--line);padding-top:12px;font-size:14px;color:var(--mute);display:flex;gap:10px;align-items:flex-start}
+.ref svg{flex:none;width:18px;height:18px;margin-top:2px;color:var(--accentT)}
+.ref blockquote{margin:0;color:var(--ink);font-style:italic}
+.ref cite{display:block;font-style:normal;color:var(--mute);margin-top:4px}
+.ref a{color:var(--accentT);font-weight:600}
+.ref blockquote{font-size:15px;line-height:1.5}
+.ref cite{font-weight:600;color:var(--ink)}
+.rnote{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+footer{background:#0f0b09;color:#f1e7e0}
+footer .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
+footer h2{font-size:clamp(28px,3.6vw,44px)}
+footer p{margin:14px 0 0;max-width:50ch;opacity:.8}
+footer .btn{justify-self:end}
+.contact{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.contact li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"l b" "v b";align-items:center;column-gap:12px;row-gap:2px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:10px 10px 10px 16px}
+.clabel{grid-area:l;font-size:13px;opacity:.7}
+.contact a{grid-area:v;font-weight:600;font-size:15px;text-decoration:none;overflow-wrap:anywhere}
+.copy{grid-area:b}
+.contact a:hover{text-decoration:underline}
+.copy{all:unset;grid-area:b;cursor:pointer;font-size:14px;font-weight:600;padding:0 14px;min-height:40px;display:grid;place-items:center;border-radius:999px;background:#e7d8cf;color:#0f0b09}
+.copy:focus-visible{outline:2px solid #efe6d4;outline-offset:2px}
+.fine{font-size:13px;opacity:.6;margin-top:40px}
+@media(max-width:900px){.heroGrid,.pTop{grid-template-columns:minmax(0,1fr)}.pass{max-width:460px;transform:none}.tiles{gap:10px}.tile{min-height:150px;padding:18px}.tile svg.ic{width:36px;height:36px}}
+@media(max-width:700px){.tl::before{left:7px}.tl>li{grid-template-columns:minmax(0,1fr);gap:8px;padding-left:30px}.tl>li::before{left:0;top:2px}.date{text-align:left;padding-top:0;display:flex;gap:10px;align-items:baseline}.date b{font-size:20px}.date span{margin:0}}
+@media(max-width:960px){nav.top ul{display:none}}
+@media(max-width:600px){.tiles{grid-template-columns:minmax(0,1fr)}.tile{min-height:0;flex-direction:row;align-items:center;justify-content:flex-start}.tile[aria-selected=true]{transform:none}footer .wrap{grid-template-columns:minmax(0,1fr)}footer .btn{justify-self:start}.pass{grid-template-columns:minmax(0,1fr) 44px}.city{font-size:24px}.job{padding:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dot,.tile,.btn{transition:none}}
+</style>
+</head>
+<body>
+<nav class="top"><div class="wrap">
+  <a class="mono" href="#about"><span>MH</span>Margarita Hoerndli</a>
+  <ul><li><a href="#data">Data &amp; Payroll</a></li><li><a href="#service">Customer Service &amp; Admin</a></li><li><a href="#travel">Travel &amp; Events</a></li><li><a href="#contact">Contact</a></li></ul>
+</div></nav>
+
+<header class="hero band" id="about"><div class="wrap">
+  <div class="heroGrid">
+    <div>
+      <h1><span class="sig">Margarita Hoerndli's</span><span class="big">Portfolio</span></h1>
+      <p class="role">Payroll systems, data quality, client service and travel coordination</p>
+      <div class="bio">
+        <p>I keep the work behind the scenes running smoothly. Over more than twelve years I have moved from arranging travel and lifestyle services for VIP clients in Moscow to running payroll systems in Switzerland, where I helped make sure more than 4,000 Johnson &amp; Johnson employees were paid on time.</p>
+        <p>Along the way I have cleaned and verified databases, led a small metadata team, planned staff rotas for two airports, organised events and looked after customers on the phone, at the desk and on the sales floor. Today I work as a freelancer, supporting clients with data quality, admin, travel and QA testing.</p>
+      </div>
+      <div class="cta"><a class="btn" href="#branches">See my experience<span aria-hidden="true">↓</span></a><a class="btn ghost" href="https://www.linkedin.com/in/margarita-hoerndli/" target="_blank" rel="noopener">LinkedIn</a></div>
+      <p class="hand">Precise, reliable and multilingual &#9825;</p>
+    </div>
+    <aside class="pass" aria-label="Profile summary">
+      <div class="pmain">
+        <div class="phead"><div class="avatar"><span>MH</span></div><div><span class="plabel">Boarding pass</span><span class="pname">Career journey · 2013 – today</span></div></div>
+        <div class="legs">
+          <div><span class="city">MOW</span><small>Moscow, 2013</small></div>
+          <div class="flight"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div>
+          <div style="text-align:center"><span class="city">ZRH</span><small>Switzerland, 2017</small></div>
+          <div class="flight"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/></svg></div>
+          <div style="text-align:right"><span class="city">VCN</span><small>Spain, now</small></div>
+        </div>
+        <div class="pinfo">
+          <div><span class="plabel">Based in</span><b>Spain</b></div>
+          <div><span class="plabel">Now</span><b>Freelance via Upwork</b></div>
+          <div style="grid-column:1/-1"><span class="plabel">Languages</span><b>Russian (native), English (fluent), German (fluent), Spanish (beginner)</b></div>
+          <div style="grid-column:1/-1"><span class="plabel">Branches</span><div class="chips"><i style="background:var(--data)">Data &amp; Payroll</i><i style="background:var(--service)">Service &amp; Admin</i><i style="background:var(--travel)">Travel &amp; Events</i></div></div>
+        </div>
+      </div>
+      <div class="stub" aria-hidden="true"></div>
+    </aside>
+  </div>
+  <div class="route" aria-label="Career route"><ol id="route"></ol></div>
+  <div class="legend"><span style="--c:var(--data)"><i></i>Data &amp; Payroll</span><span style="--c:var(--service)"><i></i>Customer Service &amp; Admin Support</span><span style="--c:var(--travel)"><i></i>Travel &amp; Events</span><span>Select a stop to see the role.</span></div>
+</div></header>
+
+<section id="branches">
+  <div class="band" style="padding-bottom:0"><div class="wrap">
+    <div class="secHead"><h2>Three branches, one career</h2><p>Choose a branch to see the roles, skills and results behind it.</p></div>
+    <div class="tiles" role="tablist" id="tabs"></div>
+  </div></div>
+  <div class="panel band" id="panel" role="tabpanel"><div class="wrap" id="panelInner"></div></div>
+</section>
+
+<footer class="band" id="contact"><div class="wrap">
+  <div>
+    <h2>Let's work together</h2>
+    <p>Open to freelance projects and permanent roles in payroll and data, administration and customer service, or travel and events. References are available for each role.</p>
+  </div>
+  <ul class="contact">
+    <li><span class="clabel">Email</span><a href="mailto:margarita.hoerndli@gmail.com">margarita.hoerndli@gmail.com</a><button type="button" class="copy" data-copy="margarita.hoerndli@gmail.com">Copy</button></li>
+    <li><span class="clabel">Phone</span><a href="tel:+34664269529">+34 664 269 529</a><button type="button" class="copy" data-copy="+34 664 269 529">Copy</button></li>
+    <li><span class="clabel">LinkedIn</span><a href="https://www.linkedin.com/in/margarita-hoerndli/" target="_blank" rel="noopener">margarita-hoerndli</a><button type="button" class="copy" data-copy="https://www.linkedin.com/in/margarita-hoerndli/">Copy</button></li>
+  </ul>
+</div>
+<div class="wrap fine">© 2026 Margarita Hoerndli</div>
+</footer>
+
+<script>
+{
+const ROLES={
+  jj:{t:"Payroll System Specialist",o:"Johnson & Johnson",w:"Apr 2024 – Apr 2026",p:"Zug · Hybrid",ref:{quote:"Her performance was excellent, both in terms of quality and quantity, meeting our high requirements at all times. She will be a great asset to any organization.",name:"Liz Kritikos",title:"Payroll Lead Switzerland, Johnson & Johnson",note:"Full reference letter available on request"}},
+  live:{t:"Database Clean-up & Verification",o:"Livesystems AG",w:"Jun – Jul 2026",p:"Switzerland",ref:null},
+  utopia:{t:"Metadata Specialist",o:"Utopia Music",w:"May 2021 – May 2023",p:"Zug",ref:{quote:"Margarita always responded to her duties with great meticulousness and precision and was able to interpret the most complex instructions. She worked autonomously, always displaying initiative.",name:"Michelle Adams",title:"Head People and Culture, Utopia Music AG",note:"Full reference letter available on request"}},
+  free:{t:"Freelancer",o:"Upwork · Self-employed",w:"Jun 2023 – present",p:"Remote",ref:null},
+  rad:{t:"Office Manager",o:"Radisson Hotel Group",w:"Mar 2016 – Aug 2017",p:"Moscow",ref:null},
+  cwt:{t:"Project Support Specialist",o:"Carlson Wagonlit Travel",w:"Jul – Nov 2013",p:"Moscow",ref:null},
+  prime:{t:"Customer Service Specialist",o:"PrimeConcept",w:"Nov 2013 – Mar 2016",p:"Moscow",ref:null},
+  gtrPlan:{t:"Planning Manager",o:"Globe Travel Retail",w:"Jan – Mar 2024",p:"Zurich & Basel Airports · Hybrid",ref:{quote:"Ms. Hörndli proved to be an extremely valuable member of our team. Her outstanding organisational skills contributed significantly to the success of our planning processes.",name:"Anastasia Galliker",title:"HR Manager, Globe Groupe Switzerland",note:"Translated from the German reference letter · full letter available on request"}},
+  gtrSales23:{t:"Commercial Sales Advisor",o:"Globe Travel Retail",w:"Oct 2023 – Jan 2024",p:"Zurich Airport",ref:null},
+  gtrSales18:{t:"Commercial Sales Advisor",o:"Globe Travel Retail",w:"Oct 2018 – Oct 2019",p:"Zurich Airport",ref:{quote:"She was a valued team player who always had an open ear for her colleagues' concerns. Her ability to work under pressure while maintaining a high level of professionalism was remarkable.",name:"Anastasia Galliker",title:"HR Manager, Globe Groupe Switzerland",note:"Translated from the German reference letter · full letter available on request"}},
+  srf:{t:"Administrative Assistant Intern",o:"Swiss Russian Forum Foundation",w:"Jun – Oct 2020",p:"Zurich",ref:{quote:"I strongly and personally recommend Ms. Hoerndli for a variety of positions involving the cooperation with international professionals. Her international background and intercultural competence make her an expert in the management of diverse audiences or clients.",name:"Dr. Danae Perez",title:"Head of Programme, Swiss Russian Forum Foundation",note:"Full recommendation letter available on request"}},
+  skoda:{t:"Guest Desk, Škoda Worldwide Dealer Forum 2026",o:"Škoda",w:"Nov 2026 · 2 weeks",p:"Valencia",ref:null},
+  hslu:{t:"MSc Business Administration, Major in Tourism",o:"Lucerne School of Business (HSLU)",w:"Sep 2017 – Sep 2020",p:"Lucerne · Education",ref:{quote:"Ms Hörndli not only completed her studies successfully, but she was also a very good, committed student with sound results in all her modules. She also has an outstanding ability to integrate respectfully, commit to her work and coordinate with others.",name:"Prof. Dr Julianna Priskin",title:"Head of the Major in Tourism, Lucerne School of Business",note:"Full recommendation letter available on request"}}
+};
+/* To attach a reference, set ref on a role, e.g.
+   ref:{quote:"…", name:"Jane Doe", title:"Payroll Lead", file:"refs/jj.pdf"} */
+
+const BR={
+  data:{name:"Data & Payroll",sub:"Payroll systems, data quality, documentation",c:"var(--data)",
+    intro:"Accurate data is what lets payroll go out on time and decisions get made. I have worked between Workday, SAP and local payroll teams, verified and enriched large databases, and written the documentation that makes checks repeatable.",
+    stats:[["4,000+","employees paid on time at Johnson & Johnson"],["4+ yrs","in payroll and data roles"],["2","team members led at Utopia Music"]],
+    skills:["Workday","SAP","HRX","Payroll operations","Middleware issue resolution","HR & payroll data flows","Data Quality Tool","Data validation","Data matching","De-duplication","Quality checks","Process documentation","Database optimisation","Reporting"],
+    jobs:[
+      ["jj",["Supported timely payroll payouts for over 4,000 employees as the primary liaison between Workday, HRX, SAP and local payroll teams","Managed and monitored end-to-end HR and payroll data flows across Workday, HRX and SAP to support accurate, timely processing in line with global standards","Validated data, coordinated quality checks and controls, and partnered with middleware teams to resolve errors and keep payroll operations running reliably","Helped improve the internal Data Quality Tool and maintained the internal workbook to strengthen data accuracy and integrity and support ongoing process improvements","Documented payroll processes to support collaboration across systems and local payroll teams"]],
+      ["live",["Cleaned up and verified company database records","Identified discrepancies and duplicates and corrected records","Matched internal data against external sources to confirm records were accurate and complete"]],
+      ["utopia",["Collected, verified and enhanced radio station and creative metadata in a proprietary music database","Worked with developers and designers to improve database performance","Led a team of two, guiding their day-to-day work"]],
+      ["free",["Validate data, find discrepancies and duplicates, and clean up records","Document data checks so they can be repeated consistently"]],
+      ["rad",["Collected and analysed data on administrative costs"]],
+      ["cwt",["Built and used reporting systems to keep management up to date","Investigated and corrected project issues in the corporate database"]]
+    ]},
+  service:{name:"Customer Service & Admin Support",sub:"Clients, offices, schedules, CRM",c:"var(--service)",
+    intro:"From a busy concierge phone line to an airport sales floor and an executive office, I make sure people get a quick, friendly answer and the admin behind them stays in order.",
+    stats:[["50+","customer calls handled per shift"],["56","airport staff scheduled at Zurich and Basel"],["8","customer-facing and admin roles"]],
+    skills:["Customer care","CRM","Calendar management","Scheduling systems","Staff planning","Office management","Consultative sales","Upselling","QA testing","Russian-language communication"],
+    jobs:[
+      ["prime",["Handled more than 50 calls per shift: new and existing client requests, sign-ups and information","Recorded every customer interaction accurately in the CRM","Exceeded performance goals with a resourceful, client-first approach","Turned client wishes into tailor-made travel and lifestyle plans"]],
+      ["free",["Administrative assistance: calendars, meetings and day-to-day follow-ups","Private assistance with appointments, reservations and everyday logistics","QA testing of mobile apps and websites, with clear bug reports and retests"]],
+      ["gtrPlan",["Created shift plans for a team of 50 at Zurich Airport and 6 at Basel Airport, covering sales advisors and brand ambassadors in duty-free","Coordinated working hours across several travel-retail brands and aligned plans with operations managers and team leaders","Analysed staffing needs and optimised shift distribution to raise efficiency and customer satisfaction","Oversaw daily availability and arranged replacements at short notice","Managed and improved the internal scheduling system"]],
+      ["skoda",["Coordinated international visitors at the guest desk of Škoda's Worldwide Dealer Forum","Issued badges and kept arrivals running smoothly"]],
+      ["srf",["Supported the executive team in all management tasks, including client relationships and administration","Developed external communication through market research, sponsorship applications and outreach to international partners","Helped set up the foundation's database and CRM tools, and improved the website, brochures and external documents","Communicated with Russian-speaking partners in Switzerland and Russia"]],
+      ["rad",["Kept the office organised, efficient and professional","Provided clerical support for routine and special requests"]],
+      ["gtrSales23",["Supported the market launch of JTI's new heated-tobacco product through promotion and sales"]],
+      ["gtrSales18",["Resolved customer issues quickly and effectively","Used a consultative approach and upselling to reach sales goals","Tracked buying trends and competitor activity"]]
+    ]},
+  travel:{name:"Travel & Events",sub:"Trips, VIP concierge, events, guests",c:"var(--travel)",
+    intro:"Travel has run through my whole career: corporate travel projects, VIP travel and lifestyle arrangements, events for staff and guests, airport retail and visitor coordination.",
+    stats:[["2+ yrs","arranging VIP travel and lifestyle services"],["2013","first role in corporate travel"],["3","international events co-organised during Covid-19"]],
+    skills:["Business travel","Personal travel","VIP concierge","Itinerary design","Lifestyle management","Event organisation","Guest coordination","Badging & visitor flow","Reservations","Project timelines","Travel retail"],
+    jobs:[
+      ["prime",["Designed travel itineraries from scratch, built around each client's wishes","Planned lifestyle experiences beyond travel for key people in business, politics and culture","Processed the related bookings and sales transactions"]],
+      ["free",["Organise business travel for clients","Plan personal trips, reservations and everyday logistics"]],
+      ["skoda",["Two-week guest desk assignment at Škoda's Worldwide Dealer Forum 2026 in Valencia","Welcomed and coordinated visitors and handed out badges"]],
+      ["rad",["Arranged internal and external events for employees and guests"]],
+      ["srf",["Co-organised three events for an international, multilingual audience under Covid-19 restrictions","Handled every step: invitation design, payment procedures, guest care and setting up the venues"]],
+      ["gtrPlan",["Planned promotions and sales operations in duty-free at Zurich and Basel airports"]],
+      ["hslu",["Master of Science in Business Administration at the Institute of Tourism, completed in 2020","Focus on service management, events, communication and digital transformation","Studied alongside work for international companies and global events"]],
+      ["cwt",["Supported corporate travel projects, spotting and fixing problems quickly","Kept project timelines on track so teams hit schedule targets"]]
+    ]}
+};
+
+const STOPS=[["2013","cwt","Carlson Wagonlit","Moscow","travel"],["2013","prime","PrimeConcept","Moscow","service"],["2016","rad","Radisson","Moscow","service"],["2017","hslu","HSLU, MSc Tourism","Lucerne","travel"],["2018","gtrSales18","Globe Travel Retail","Zurich Airport","service"],["2020","srf","Swiss Russian Forum","Zurich","service"],["2021","utopia","Utopia Music","Zug","data"],["2023","free","Freelance","Remote","service"],["2023","gtrPlan","Globe Travel Retail","Zurich & Basel","service"],["2024","jj","Johnson & Johnson","Zug","data"],["2026","live","Livesystems AG","Switzerland","data"],["2026","skoda","Škoda Dealer Forum","Valencia","travel"]];
+
+const ICONS={
+  data:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',
+  service:'<path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="13" width="5" height="7" rx="2"/><rect x="17" y="13" width="5" height="7" rx="2"/><path d="M19 20a4 4 0 0 1-4 3h-2"/>',
+  travel:'<path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z"/>'
+};
+const icon=(k,cls)=>`<svg class="${cls}" viewBox="0 0 24 24" fill="${k==="travel"?"currentColor":"none"}" stroke="currentColor" stroke-width="${k==="travel"?0:2}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${ICONS[k]}</svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m]));
+const refIcon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg>';
+const refHTML=r=>{
+  if(!r) return `<div class="ref">${refIcon}<span>Reference available on request</span></div>`;
+  return `<div class="ref">${refIcon}<div>${r.quote?`<blockquote>“${esc(r.quote)}”</blockquote>`:""}${r.name?`<cite>${esc(r.name)}${r.title?", "+esc(r.title):""}</cite>`:""}${r.file?`<a href="${esc(r.file)}" target="_blank" rel="noopener">View reference letter</a>`:""}${r.note?`<span class="rnote">${esc(r.note)}</span>`:""}</div></div>`;
+};
+const MON={Jan:1,Feb:2,Mar:3,Apr:4,May:5,Jun:6,Jul:7,Aug:8,Sep:9,Oct:10,Nov:11,Dec:12};
+const startOf=w=>{const mo=w.match(/Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec/);const y=w.match(/\d{4}/);return (y?+y[0]:0)*100+(mo?MON[mo[0]]:0)};
+const newestFirst=jobs=>jobs.slice().sort((a,b)=>startOf(ROLES[b[0]].w)-startOf(ROLES[a[0]].w));
+const yearOf=w=>{const m=w.match(/\d{4}/g)||[];return m.length>1&&m[0]!==m[m.length-1]?m[0]+"–"+m[m.length-1].slice(2):m[0]||""};
+
+document.getElementById("route").innerHTML=STOPS.map(([y,id,o,c,b])=>`<li class="stop" style="--c:var(--${b})"><button type="button" data-b="${b}" data-id="${id}" aria-label="${esc(y+" "+o)}"><span class="dot"></span><span class="yr">${y}</span><span class="org">${esc(o)}</span><span class="town">${esc(c)}</span></button></li>`).join("");
+
+const tabs=document.getElementById("tabs");
+tabs.innerHTML=Object.entries(BR).map(([k,b])=>`<button class="tile" role="tab" id="tab-${k}" data-b="${k}" style="--c:var(--${k})" aria-selected="false">${icon(k,"ic")}${icon(k,"bg")}<span><b>${esc(b.name)}</b><small>${b.jobs.length} roles · ${esc(b.sub)}</small></span></button>`).join("");
+
+const inner=document.getElementById("panelInner"),panel=document.getElementById("panel");
+function show(k,focusJob){
+  if(!BR[k]) k="data";
+  const b=BR[k];
+  panel.style.setProperty("--accent",`var(--${k})`);
+  panel.style.setProperty("--accentT",`var(--${k}T)`);
+  panel.setAttribute("aria-labelledby","tab-"+k);
+  for(const t of tabs.children) t.setAttribute("aria-selected",t.dataset.b===k);
+  inner.innerHTML=`<div class="pTop"><div><h2>${esc(b.name)}</h2><p>${esc(b.intro)}</p><ul class="skills">${b.skills.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div><div class="stats">${b.stats.map(([n,l])=>`<div class="stat"><b>${esc(n)}</b><span>${esc(l)}</span></div>`).join("")}</div></div>
+  <ol class="tl">${newestFirst(b.jobs).map(([id,pts])=>{const r=ROLES[id];return `<li><div class="date"><b>${esc(yearOf(r.w))}</b><span>${esc(r.w)}</span></div><article class="job" id="job-${k}-${id}"><h3>${esc(r.t)}</h3><div class="meta"><b>${esc(r.o)}</b> · ${esc(r.p)}</div><ul>${pts.map(p=>`<li>${esc(p)}</li>`).join("")}</ul>${refHTML(r.ref)}</article></li>`}).join("")}</ol>`;
+  if(focusJob){const el=document.getElementById(`job-${k}-${focusJob}`);if(el){el.scrollIntoView({block:"start"});el.classList.add("flash");setTimeout(()=>el.classList.remove("flash"),1600)}}
+}
+tabs.addEventListener("click",e=>{const t=e.target.closest(".tile");if(!t)return;history.replaceState(null,"","#"+t.dataset.b);show(t.dataset.b)});
+tabs.addEventListener("keydown",e=>{if(e.key!=="ArrowRight"&&e.key!=="ArrowLeft")return;const l=[...tabs.children],i=l.indexOf(document.activeElement);if(i<0)return;const n=l[(i+(e.key==="ArrowRight"?1:l.length-1))%l.length];n.focus();n.click()});
+document.getElementById("route").addEventListener("click",e=>{const s=e.target.closest("button");if(!s)return;history.replaceState(null,"","#"+s.dataset.b);show(s.dataset.b,s.dataset.id)});
+function fromHash(scroll){const h=location.hash.slice(1);if(BR[h]){show(h);if(scroll)document.getElementById("branches").scrollIntoView()}else show("data")}
+window.addEventListener("hashchange",()=>fromHash(true));
+document.querySelector(".contact").addEventListener("click",async e=>{const b=e.target.closest(".copy");if(!b)return;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent="Copied"}catch(err){b.textContent="Select to copy"}setTimeout(()=>{b.textContent="Copy"},1600)});
+fromHash(false);
+}
+</script>
+</body>
+</html>
